@@ -341,7 +341,7 @@
       </div>
       <div class="modal-body">
         <div class="kitty-speech-bubble">
-          <span id="speechText">🎀 Hello Kitty: "Meow~ Xin chào, bạn đã mở lá bài số 1"</span>
+          <span id="speechText">🎀 Hello Kitty: "Xin chào, bạn đã mở lá bài số 1"</span>
           <button class="replay-voice-btn" id="replayVoiceBtn">🔊 Nghe lại</button>
         </div>
         <h2 id="modalTitle">Tiêu đề</h2>
@@ -365,6 +365,8 @@
       item.innerHTML = KITTY_SVG;
       bgLayer.appendChild(item);
     }
+
+    const NUMBER_WORDS = ["", "một", "hai", "ba", "bốn", "năm", "sáu"];
 
     const CARDS = [
       {
@@ -399,84 +401,39 @@
       }
     ];
 
-    // Tạo tiếng kêu "Meow~" dễ thương bằng Web Audio API
-    function playCuteMeow() {
-      try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        const ctx = new AudioCtx();
-        const now = ctx.currentTime;
-
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        const filter = ctx.createBiquadFilter();
-
-        osc.type = 'triangle';
-        // Đường cong tần số tạo âm "Me-ow~" cao vút rồi hạ nhẹ
-        osc.frequency.setValueAtTime(520, now);
-        osc.frequency.exponentialRampToValueAtTime(980, now + 0.16);
-        osc.frequency.exponentialRampToValueAtTime(640, now + 0.48);
-
-        filter.type = 'bandpass';
-        filter.frequency.setValueAtTime(900, now);
-        filter.Q.setValueAtTime(2.5, now);
-
-        gain.gain.setValueAtTime(0.01, now);
-        gain.gain.linearRampToValueAtTime(0.28, now + 0.08);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.5);
-
-        osc.connect(filter);
-        filter.connect(gain);
-        gain.connect(ctx.destination);
-
-        osc.start(now);
-        osc.stop(now + 0.52);
-      } catch (e) {}
-    }
-
-    let currentAudio = null;
     let currentCardNum = 1;
 
-    // Phát tiếng Meow + Giọng nữ tiếng Việt chuẩn với tông cao dễ thương
     function speakHelloKitty(cardNumber) {
-      playCuteMeow();
+      if (!('speechSynthesis' in window)) return;
 
-      if (currentAudio) {
-        currentAudio.pause();
-        currentAudio = null;
+      window.speechSynthesis.cancel();
+      const wordNum = NUMBER_WORDS[cardNumber] || cardNumber;
+      const text = "Xin chào, bạn đã mở lá bài số " + wordNum;
+
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = "vi-VN";
+      utter.rate = 0.95;  // Đọc chậm rãi, tròn vành rõ chữ
+      utter.pitch = 1.15; // Tông nữ nhẹ nhàng, rõ ràng
+
+      const voices = window.speechSynthesis.getVoices();
+      // Ưu tiên tìm giọng nữ tiếng Việt tự nhiên (HoaiMy / Google Tiếng Việt / Linh)
+      const viVoice =
+        voices.find(v => v.name.includes("HoaiMy")) ||
+        voices.find(v => v.name.includes("Google") && v.lang.toLowerCase().includes("vi")) ||
+        voices.find(v => v.lang.toLowerCase().includes("vi"));
+
+      if (viVoice) {
+        utter.voice = viVoice;
       }
-      if ('speechSynthesis' in window) {
-        window.speechSynthesis.cancel();
-      }
 
-      const text = "Xin chào, bạn đã mở lá bài số " + cardNumber;
-
-      // Đợi tiếng Meow kêu xong (0.45s) rồi cất giọng tiếng Việt
-      setTimeout(() => {
-        // Ưu tiên dùng giọng Google Tiếng Việt online để không bao giờ bị đọc giọng Anh
-        const ttsUrl = "https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=vi&q=" + encodeURIComponent(text);
-        const audio = new Audio(ttsUrl);
-        // Tăng nhẹ tốc độ (1.14x) giúp tông giọng cao và nhí nhảnh giống nhân vật hoạt hình hơn
-        audio.playbackRate = 1.14;
-        currentAudio = audio;
-
-        audio.play().catch(() => {
-          // Dự phòng nếu mạng chặn audio ngoài thì dùng giọng Việt tích hợp trên máy
-          if ('speechSynthesis' in window) {
-            const utter = new SpeechSynthesisUtterance(text);
-            utter.lang = 'vi-VN';
-            utter.pitch = 1.65; // Tông cao kiểu mèo hoạt hình
-            utter.rate = 1.05;
-            const voices = window.speechSynthesis.getVoices();
-            const viVoice = voices.find(v => v.lang.toLowerCase().includes('vi'));
-            if (viVoice) utter.voice = viVoice;
-            window.speechSynthesis.speak(utter);
-          }
-        });
-      }, 450);
+      window.speechSynthesis.speak(utter);
     }
 
     if ('speechSynthesis' in window) {
-      window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+      window.speechSynthesis.getVoices();
+      window.speechSynthesis.onvoiceschanged = () => {
+        window.speechSynthesis.getVoices();
+      };
     }
 
     const grid = document.getElementById("cardGrid");
@@ -486,12 +443,13 @@
     CARDS.forEach((card) => {
       const el = document.createElement("article");
       el.className = "tarot-card";
-      el.innerHTML = '<div class="card-inner">' +
-        '<div class="card-number-pill">LÁ BÀI ' + card.num + '</div>' +
-        '<div class="card-kitty-icon">' + KITTY_SVG + '</div>' +
-        '<div class="card-title">' + card.title + '</div>' +
-        '<div class="card-cta">🎀 Chạm để mở lời nhắn</div>' +
-      '</div>';
+      el.innerHTML =
+        '<div class="card-inner">' +
+          '<div class="card-number-pill">LÁ BÀI ' + card.num + '</div>' +
+          '<div class="card-kitty-icon">' + KITTY_SVG + '</div>' +
+          '<div class="card-title">' + card.title + '</div>' +
+          '<div class="card-cta">🎀 Chạm để mở lời nhắn</div>' +
+        '</div>';
       el.addEventListener("click", () => openCard(card));
       grid.appendChild(el);
     });
@@ -499,27 +457,31 @@
     function openCard(card) {
       currentCardNum = card.num;
       document.getElementById("modalBadge").textContent = "🎀 Lá bài số " + card.num;
-      document.getElementById("speechText").textContent = '🎀 Hello Kitty: "Meow~ Xin chào, bạn đã mở lá bài số ' + card.num + '"';
+      document.getElementById("speechText").textContent = '🎀 Hello Kitty: "Xin chào, bạn đã mở lá bài số ' + card.num + '"';
       document.getElementById("modalTitle").textContent = card.title;
       document.getElementById("modalContent").textContent = card.content;
       backdrop.classList.add("active");
       speakHelloKitty(card.num);
     }
 
-    document.getElementById("replayVoiceBtn").addEventListener("click", () => speakHelloKitty(currentCardNum));
+    document.getElementById("replayVoiceBtn").addEventListener("click", () => {
+      speakHelloKitty(currentCardNum);
+    });
 
     function closeCard() {
       backdrop.classList.remove("active");
-      if (currentAudio) {
-        currentAudio.pause();
-        currentAudio = null;
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
       }
-      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
     }
 
     closeBtn.addEventListener("click", closeCard);
-    backdrop.addEventListener("click", (e) => { if (e.target === backdrop) closeCard(); });
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeCard(); });
+    backdrop.addEventListener("click", (e) => {
+      if (e.target === backdrop) closeCard();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeCard();
+    });
   </script>
 </body>
 </html>
