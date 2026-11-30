@@ -3,507 +3,432 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>leo_monologues.tarot — VS Code</title>
+  <title>Những Mảnh Ghép Của Em ♡</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-editor: #0b0d14;
-      --bg-sidebar: #111420;
-      --bg-card: #151929;
-      --border-vscode: #23283d;
-      --gold: #e5b567;
-      --gold-dim: rgba(229, 181, 103, 0.25);
-      --text-main: #d8dee9;
-      --text-muted: #7b849b;
-      --accent-blue: #61afef;
+      --bg-pink-light: #fff0f5;
+      --bg-pink-grad: linear-gradient(135deg, #ffe4ee 0%, #fff7fa 50%, #ffd6e7 100%);
+      --pink-primary: #ff5c93;
+      --pink-dark: #d93870;
+      --pink-soft: #ffb3cd;
+      --card-white: rgba(255, 255, 255, 0.92);
+      --text-dark: #4a2535;
+      --text-muted: #8f5c72;
+      --shadow-pink: 0 12px 30px rgba(255, 92, 147, 0.18);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      background-color: var(--bg-editor);
-      color: var(--text-main);
-      font-family: 'JetBrains Mono', monospace;
+      background: var(--bg-pink-grad);
+      color: var(--text-dark);
+      font-family: 'Be Vietnam Pro', sans-serif;
       min-height: 100vh;
-      display: flex;
-      flex-direction: column;
       overflow-x: hidden;
       position: relative;
     }
 
-    /* Nền chòm sao Sư Tử (Leo) */
-    .leo-bg {
+    /* Nền Hello Kitty & Nơ hồng bay tràn màn hình */
+    .kitty-bg-layer {
       position: fixed;
       inset: 0;
-      z-index: 0;
       pointer-events: none;
-      background: radial-gradient(circle at 50% 35%, #171c30 0%, #0b0d14 75%);
+      z-index: 0;
+      overflow: hidden;
     }
 
-    .leo-svg {
+    .floating-kitty {
       position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: min(900px, 95vw);
-      height: auto;
-      opacity: 0.45;
+      opacity: 0.28;
+      animation: floatKitty linear infinite;
+      user-select: none;
     }
 
-    .star-point {
-      fill: #ffe6b3;
-      filter: drop-shadow(0 0 6px #e5b567);
-      animation: twinkle 3.5s infinite alternate ease-in-out;
+    @keyframes floatKitty {
+      0% {
+        transform: translateY(105vh) rotate(-8deg) scale(0.9);
+      }
+      50% {
+        transform: translateY(50vh) rotate(8deg) scale(1.05);
+      }
+      100% {
+        transform: translateY(-15vh) rotate(-8deg) scale(0.9);
+      }
     }
 
-    @keyframes twinkle {
-      0% { opacity: 0.4; }
-      100% { opacity: 1; }
-    }
-
-    /* Thanh Tab trên cùng kiểu VS Code */
-    .vscode-topbar {
-      position: relative;
-      z-index: 2;
-      background: var(--bg-sidebar);
-      border-bottom: 1px solid var(--border-vscode);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 16px;
-      height: 38px;
-      font-size: 12px;
-    }
-
-    .vscode-dots {
-      display: flex;
-      gap: 7px;
-      align-items: center;
-    }
-
-    .dot { width: 11px; height: 11px; border-radius: 50%; }
-    .dot.red { background: #ff5f56; }
-    .dot.yellow { background: #ffbd2e; }
-    .dot.green { background: #27c93f; }
-
-    .vscode-tab {
-      background: var(--bg-editor);
-      border-top: 2px solid var(--gold);
-      border-left: 1px solid var(--border-vscode);
-      border-right: 1px solid var(--border-vscode);
-      padding: 9px 18px;
-      color: var(--gold);
-      font-size: 12px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    /* Khu vực chính */
+    /* Khu vực nội dung chính */
     main {
       position: relative;
       z-index: 2;
-      flex: 1;
-      max-width: 1060px;
-      width: 100%;
+      max-width: 1080px;
       margin: 0 auto;
-      padding: 36px 20px 60px;
+      padding: 40px 20px 70px;
       display: flex;
       flex-direction: column;
       align-items: center;
     }
 
-    .header-info {
+    /* Header dễ thương với icon Hello Kitty SVG */
+    .hero-header {
       text-align: center;
-      margin-bottom: 38px;
+      margin-bottom: 42px;
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(10px);
+      padding: 26px 36px;
+      border-radius: 30px;
+      border: 2px solid #ffc2d6;
+      box-shadow: var(--shadow-pink);
+      max-width: 650px;
+      width: 100%;
     }
 
-    .header-info .comment {
-      color: var(--text-muted);
-      font-size: 12px;
-      margin-bottom: 8px;
+    .kitty-avatar {
+      width: 82px;
+      height: 68px;
+      margin: 0 auto 10px;
+      animation: bounceGentle 2.8s infinite ease-in-out;
     }
 
-    .header-info h1 {
-      font-family: 'Cinzel', serif;
-      font-size: clamp(24px, 4vw, 36px);
-      color: var(--gold);
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      text-shadow: 0 0 20px rgba(229, 181, 103, 0.3);
+    @keyframes bounceGentle {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
     }
 
-    .header-info p {
+    .hero-header h1 {
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+      font-size: clamp(24px, 4.5vw, 34px);
+      color: var(--pink-dark);
+      letter-spacing: 0.5px;
+    }
+
+    .hero-header p {
       margin-top: 8px;
-      font-size: 13px;
+      font-size: 14px;
       color: var(--text-muted);
+      line-height: 1.5;
     }
 
-    /* Lưới 6 lá bài Tarot (3 cột x 2 hàng trên máy tính) */
+    .sound-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 12px;
+      background: #ffe3ed;
+      color: var(--pink-dark);
+      padding: 6px 14px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    /* Lưới 6 lá bài Tarot Hello Kitty */
     .tarot-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 26px;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 28px;
       width: 100%;
     }
 
     .tarot-card {
-      aspect-ratio: 2 / 2.9;
-      background: linear-gradient(145deg, #181d30 0%, #0f121e 100%);
-      border: 1.5px solid var(--gold-dim);
-      border-radius: 14px;
+      aspect-ratio: 2 / 2.75;
+      background: var(--card-white);
+      border-radius: 26px;
       padding: 12px;
       cursor: pointer;
-      position: relative;
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+      border: 2.5px solid #ffb8d0;
+      box-shadow: var(--shadow-pink);
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
       display: flex;
       flex-direction: column;
+      position: relative;
     }
 
     .tarot-card:hover {
       transform: translateY(-10px) scale(1.02);
-      border-color: var(--gold);
-      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.65), 0 0 22px rgba(229, 181, 103, 0.25);
+      border-color: var(--pink-primary);
+      box-shadow: 0 18px 38px rgba(255, 92, 147, 0.32);
     }
 
-    .card-inner-frame {
+    .card-inner {
       flex: 1;
-      border: 1px solid rgba(229, 181, 103, 0.35);
-      border-radius: 8px;
+      border: 1.5px dashed #ff9ebb;
+      border-radius: 18px;
       padding: 20px 16px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       align-items: center;
       text-align: center;
-      background-image: radial-gradient(rgba(229, 181, 103, 0.08) 1px, transparent 1px);
-      background-size: 14px 14px;
+      background: radial-gradient(circle at top, #fff7fa 0%, #ffeaf2 100%);
     }
 
-    .card-roman {
-      font-family: 'Cinzel', serif;
+    .card-number-pill {
+      background: var(--pink-primary);
+      color: #fff;
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
       font-size: 13px;
-      color: var(--gold);
-      letter-spacing: 2.5px;
+      padding: 5px 16px;
+      border-radius: 99px;
+      letter-spacing: 0.5px;
+      box-shadow: 0 4px 10px rgba(255, 92, 147, 0.3);
     }
 
-    .card-symbol {
-      font-size: 44px;
-      color: var(--gold);
-      filter: drop-shadow(0 0 12px rgba(229, 181, 103, 0.4));
-      margin: 10px 0;
+    .card-kitty-icon {
+      width: 84px;
+      height: 70px;
+      margin: 8px 0;
+      transition: transform 0.3s ease;
+    }
+
+    .tarot-card:hover .card-kitty-icon {
+      transform: scale(1.12) rotate(-4deg);
     }
 
     .card-title {
-      font-family: 'Cinzel', serif;
-      font-size: 16px;
-      color: #f3e6c8;
-      letter-spacing: 1px;
-      line-height: 1.45;
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+      font-size: 18px;
+      color: var(--text-dark);
+      line-height: 1.4;
     }
 
-    .card-hint {
-      font-size: 11px;
-      color: var(--text-muted);
-      border-top: 1px solid rgba(229, 181, 103, 0.2);
-      padding-top: 10px;
+    .card-cta {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--pink-primary);
+      background: #fff;
+      padding: 7px 16px;
+      border-radius: 99px;
+      border: 1px solid #ffc7da;
       width: 100%;
     }
 
-    /* Hộp thoại đọc lời tự sự khi bấm vào lá bài */
+    /* Hộp thoại đọc lời tự sự */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(6, 8, 13, 0.86);
-      backdrop-filter: blur(6px);
+      background: rgba(74, 37, 53, 0.55);
+      backdrop-filter: blur(7px);
       z-index: 50;
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: 18px;
     }
 
     .modal-backdrop.active {
       display: flex;
-      animation: fadeIn 0.25s ease;
+      animation: popIn 0.3s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    @keyframes fadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.92); }
+      to { opacity: 1; transform: scale(1); }
     }
 
     .modal-box {
-      background: #121624;
-      border: 1.5px solid var(--gold);
-      border-radius: 14px;
-      max-width: 640px;
+      background: #fff;
+      border: 3px solid #ff9ebb;
+      border-radius: 28px;
+      max-width: 630px;
       width: 100%;
-      max-height: 85vh;
+      max-height: 86vh;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8), 0 0 30px rgba(229, 181, 103, 0.15);
+      box-shadow: 0 25px 60px rgba(217, 56, 112, 0.35);
       overflow: hidden;
     }
 
     .modal-header {
-      background: #0d101b;
-      padding: 14px 20px;
-      border-bottom: 1px solid var(--border-vscode);
+      background: linear-gradient(90deg, #ffe0eb 0%, #fff0f5 100%);
+      padding: 16px 22px;
+      border-bottom: 1.5px solid #ffd1e1;
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
 
-    .modal-meta {
-      font-size: 12px;
-      color: var(--gold);
-      letter-spacing: 1.5px;
-      font-family: 'Cinzel', serif;
+    .modal-badge {
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--pink-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
     .close-btn {
-      background: none;
-      border: 1px solid var(--border-vscode);
-      color: var(--text-muted);
-      padding: 4px 10px;
-      border-radius: 6px;
+      background: #fff;
+      border: 1.5px solid #ffb3cd;
+      color: var(--pink-dark);
+      padding: 6px 14px;
+      border-radius: 99px;
       cursor: pointer;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      transition: 0.2s;
     }
 
     .close-btn:hover {
+      background: var(--pink-primary);
       color: #fff;
-      border-color: var(--gold);
+      border-color: var(--pink-primary);
     }
 
     .modal-body {
       padding: 28px 28px 34px;
       overflow-y: auto;
+      background-image: radial-gradient(#ffd6e5 1px, transparent 1px);
+      background-size: 20px 20px;
     }
 
-    .modal-body h2 {
-      font-family: 'Cinzel', serif;
-      color: var(--gold);
-      font-size: 23px;
-      margin-bottom: 6px;
-    }
-
-    .modal-date {
-      font-size: 12px;
-      color: var(--accent-blue);
-      margin-bottom: 20px;
-      display: block;
-    }
-
-    .modal-text {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 21px;
-      line-height: 1.8;
-      color: #eceff4;
-      white-space: pre-line;
-    }
-
-    /* Thanh trạng thái VS Code dưới cùng */
-    .vscode-statusbar {
-      position: relative;
-      z-index: 2;
-      background: #181d30;
-      border-top: 1px solid var(--border-vscode);
-      height: 26px;
-      padding: 0 14px;
+    .kitty-speech-bubble {
+      background: #fff0f5;
+      border: 1.5px solid #ffb8d0;
+      border-radius: 16px;
+      padding: 10px 16px;
+      margin-bottom: 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 11px;
-      color: var(--text-muted);
+      gap: 10px;
+      font-size: 13px;
+      color: var(--pink-dark);
+      font-weight: 600;
     }
 
-    .status-left, .status-right {
-      display: flex;
-      gap: 16px;
-      align-items: center;
+    .replay-voice-btn {
+      background: var(--pink-primary);
+      color: #fff;
+      border: none;
+      padding: 5px 12px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
     }
 
-    .leo-badge {
-      color: var(--gold);
-      font-weight: 500;
+    .modal-body h2 {
+      font-family: 'Playfair Display', serif;
+      color: var(--pink-dark);
+      font-size: 26px;
+      margin-bottom: 16px;
+      line-height: 1.3;
+    }
+
+    .modal-text {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 16.5px;
+      line-height: 1.85;
+      color: #3d1e2b;
+      white-space: pre-line;
+      background: rgba(255, 255, 255, 0.88);
+      padding: 18px;
+      border-radius: 18px;
     }
   </style>
 </head>
 <body>
 
-  <!-- Chòm sao Sư Tử (Leo) nền -->
-  <div class="leo-bg">
-    <svg class="leo-svg" viewBox="0 0 800 450" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <polyline points="230,130 200,90 255,65 300,95 280,155 320,220 530,210 640,250 510,275 320,220"
-        stroke="rgba(229,181,103,0.28)" stroke-width="1.5" stroke-dasharray="4 4" />
-      <circle class="star-point" cx="320" cy="220" r="5.5" />
-      <text x="305" y="242" fill="rgba(229,181,103,0.65)" font-size="11" font-family="JetBrains Mono">α Regulus</text>
-      <circle class="star-point" cx="280" cy="155" r="3.5" />
-      <circle class="star-point" cx="300" cy="95" r="4" />
-      <circle class="star-point" cx="255" cy="65" r="3" />
-      <circle class="star-point" cx="200" cy="90" r="3" />
-      <circle class="star-point" cx="230" cy="130" r="3" />
-      <circle class="star-point" cx="530" cy="210" r="4" />
-      <circle class="star-point" cx="510" cy="275" r="3.5" />
-      <circle class="star-point" cx="640" cy="250" r="5" />
-      <text x="620" y="272" fill="rgba(229,181,103,0.65)" font-size="11" font-family="JetBrains Mono">β Denebola</text>
-    </svg>
-  </div>
+  <!-- Nền Hello Kitty bay tràn màn hình -->
+  <div class="kitty-bg-layer" id="kittyBg"></div>
 
-  <!-- Thanh tiêu đề VS Code -->
-  <header class="vscode-topbar">
-    <div class="vscode-dots">
-      <span class="dot red"></span>
-      <span class="dot yellow"></span>
-      <span class="dot green"></span>
-    </div>
-    <div class="vscode-tab">
-      <span>♌</span>
-      <span>leo_monologues.tarot</span>
-    </div>
-    <div style="color: var(--text-muted);">UTF-8</div>
-  </header>
-
-  <!-- Nội dung chính -->
   <main>
-    <div class="header-info">
-      <div class="comment">// Chạm vào từng lá bài theo thứ tự để lật mở câu chuyện</div>
-      <h1>Những Mảnh Ghép Sư Tử</h1>
-      <p>Sáu lá bài cất giữ những điều anh từng giữ kín dưới bầu trời sao.</p>
-    </div>
+    <header class="hero-header">
+      <div class="kitty-avatar" id="headerKitty"></div>
+      <h1>Góc Nhỏ Gửi Em ♡</h1>
+      <p>Chạm vào từng lá bài bên dưới để nghe Hello Kitty chào và đọc những lời anh viết nhé.</p>
+      <div class="sound-badge">🔊 Bật loa để nghe lời chào từ Hello Kitty</div>
+    </header>
 
     <section class="tarot-grid" id="cardGrid"></section>
   </main>
 
-  <!-- Hộp thoại hiển thị nội dung khi bấm vào bài -->
+  <!-- Khung hiển thị nội dung khi bấm vào lá bài -->
   <div class="modal-backdrop" id="modalBackdrop">
     <div class="modal-box">
       <div class="modal-header">
-        <span class="modal-meta" id="modalRoman">LÁ BÀI I</span>
-        <button class="close-btn" id="closeModal">ESC / Đóng</button>
+        <span class="modal-badge" id="modalBadge">🎀 Lá bài số 1</span>
+        <button class="close-btn" id="closeModal">Đóng ✕</button>
       </div>
       <div class="modal-body">
+        <div class="kitty-speech-bubble">
+          <span id="speechText">🎀 Hello Kitty: "Xin chào, bạn đã mở lá bài 1"</span>
+          <button class="replay-voice-btn" id="replayVoiceBtn">🔊 Nghe lại</button>
+        </div>
         <h2 id="modalTitle">Tiêu đề</h2>
-        <span class="modal-date" id="modalDate">// Tự sự</span>
-        <div class="modal-text" id="modalContent">Nội dung tự sự...</div>
+        <div class="modal-text" id="modalContent">Nội dung...</div>
       </div>
     </div>
   </div>
 
-  <!-- Thanh trạng thái dưới cùng -->
-  <footer class="vscode-statusbar">
-    <div class="status-left">
-      <span class="leo-badge">♌ Leo Constellation</span>
-      <span>main*</span>
-    </div>
-    <div class="status-right">
-      <span id="cardCount">6 lá bài</span>
-      <span>Tarot Mode</span>
-    </div>
-  </footer>
-
   <script>
+    // SVG vẽ khuôn mặt Hello Kitty dễ thương sắc nét
+    const KITTY_SVG = `
+      <svg viewBox="0 0 120 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Tai trái & phải -->
+        <path d="M26 36 L18 12 L44 22 Z" fill="#FFFFFF" stroke="#3B232D" stroke-width="3.5" stroke-linejoin="round"/>
+        <path d="M94 36 L102 12 L76 22 Z" fill="#FFFFFF" stroke="#3B232D" stroke-width="3.5" stroke-linejoin="round"/>
+        <!-- Khuôn mặt bầu bĩnh -->
+        <ellipse cx="60" cy="56" rx="44" ry="34" fill="#FFFFFF" stroke="#3B232D" stroke-width="3.5"/>
+        <!-- Mắt đen -->
+        <ellipse cx="41" cy="58" rx="3.8" ry="5.2" fill="#3B232D"/>
+        <ellipse cx="79" cy="58" rx="3.8" ry="5.2" fill="#3B232D"/>
+        <!-- Mũi vàng -->
+        <ellipse cx="60" cy="65" rx="4.8" ry="3.2" fill="#FFD13B" stroke="#3B232D" stroke-width="2.2"/>
+        <!-- Râu mèo bên trái -->
+        <line x1="10" y1="52" x2="25" y2="55" stroke="#3B232D" stroke-width="3" stroke-linecap="round"/>
+        <line x1="8" y1="63" x2="24" y2="63" stroke="#3B232D" stroke-width="3" stroke-linecap="round"/>
+        <line x1="12" y1="74" x2="26" y2="70" stroke="#3B232D" stroke-width="3" stroke-linecap="round"/>
+        <!-- Râu mèo bên phải -->
+        <line x1="110" y1="52" x2="95" y2="55" stroke="#3B232D" stroke-width="3" stroke-linecap="round"/>
+        <line x1="112" y1="63" x2="96" y2="63" stroke="#3B232D" stroke-width="3" stroke-linecap="round"/>
+        <line x1="108" y1="74" x2="94" y2="70" stroke="#3B232D" stroke-width="3" stroke-linecap="round"/>
+        <!-- Nơ hồng đặc trưng bên tai phải -->
+        <path d="M77 24 C70 15, 62 24, 72 32 C64 38, 74 44, 80 35 Z" fill="#FF4D88" stroke="#3B232D" stroke-width="2.5"/>
+        <path d="M86 22 C94 14, 102 22, 92 31 C100 37, 91 44, 84 35 Z" fill="#FF4D88" stroke="#3B232D" stroke-width="2.5"/>
+        <circle cx="81" cy="29" r="5" fill="#FF4D88" stroke="#3B232D" stroke-width="2.5"/>
+      </svg>
+    `;
+
+    document.getElementById("headerKitty").innerHTML = KITTY_SVG;
+
+    // Tạo 22 icon Hello Kitty bay lơ lửng tràn màn hình
+    const bgLayer = document.getElementById("kittyBg");
+    for (let i = 0; i < 22; i++) {
+      const item = document.createElement("div");
+      item.className = "floating-kitty";
+      const size = 42 + Math.random() * 48;
+      item.style.width = `${size}px`; item.style.left = `${Math.random() * 96}%`;
+      item.style.animationDuration = `${12 + Math.random() * 14}s`; item.style.animationDelay = `${-Math.random() * 20}s`;
+      item.innerHTML = KITTY_SVG;
+      bgLayer.appendChild(item);
+    }
+
+    // Dữ liệu 6 lá bài tự sự của bạn
     const CARDS = [
       {
-        roman: "I — THE FOOL",
-        symbol: "✦",
+        num: 1,
         title: "Cái Cớ Ngày Hôm Đó",
-        date: "// Lá bài 01 — Khởi đầu",
         content: `Em à...
 
 Em có còn nhớ lần đầu tiên chúng ta nói chuyện với nhau không? Anh vẫn nhớ như in ngày hôm đó. Anh đã phải giả vờ bắt chuyện với một người bạn khác, chỉ để tìm một cái cớ được nói chuyện với em. Có lẽ lúc ấy anh cũng chẳng nghĩ rằng, một cuộc trò chuyện nhỏ như vậy lại có thể bắt đầu một câu chuyện dài đến thế.`
       },
       {
-        roman: "II — THE LOVERS",
-        symbol: "♡",
+        num: 2,
         title: "Con Đường Ngỏ Lời",
-        date: "// Lá bài 02 — Thương nhớ",
         content: `Rồi chúng ta tìm hiểu nhau, dành thời gian cho nhau và cuối cùng, vào ngày hôm ấy, trên con đường anh đi qua nhà mẹ em, anh đã ngỏ lời yêu em. Anh vẫn nhớ cảm giác hạnh phúc lúc đó, bởi anh biết rằng từ giờ mình đã có một người để thương, để nhớ và để cùng chia sẻ những điều trong cuộc sống.`
       },
       {
-        roman: "III — THE TOWER",
-        symbol: "⚡",
+        num: 3,
         title: "Sự Thức Tỉnh Muộn Màng",
-        date: "// Lá bài 03 — Nhìn lại",
         content: `Nhưng em à, đã có một khoảng thời gian anh thật sự rất tệ. Anh đã đánh mất em, nhưng may mắn thay, em vẫn chọn ở lại và chờ đợi anh. Anh đã từng hạnh phúc biết bao khi biết rằng mình vẫn còn cơ hội. Thế nhưng, anh lại một lần nữa khiến em thất vọng. Anh đã không đủ tốt, không chịu thay đổi sớm hơn để rồi đến khi nhận ra mọi thứ quan trọng đến nhường nào thì anh lại đánh mất em thêm một lần nữa.
 
-Có lẽ phải đến khi thật sự mất em, anh mới hiểu được bản thân yêu em nhiều đến nhường nào. Anh bắt đầu nhìn lại chính mình, nhìn lại những điều đã làm em tổn thương và cả những điều đáng lẽ anh nên làm từ rất lâu rồi. Anh thức tỉnh, anh muốn sửa đổi và anh đã chọn một lần nữa bước về phía em, theo đuổi em bằng tất cả sự chân thành mà trước đây anh đã không biết cách thể hiện.`
-      },
-      {
-        roman: "IV — THE MOON",
-        symbol: "☾",
-        title: "Không Hối Hận, Chỉ Mong Em Vui",
-        date: "// Lá bài 04 — Chấp nhận",
-        content: `Dù trong hành trình lần này có những lúc anh cảm thấy cô đơn, có những lúc chẳng biết vị trí của mình trong lòng em là gì, anh vẫn không hối hận vì đã chọn quay lại. Bởi ít nhất, anh đã có cơ hội nói với em rằng anh vẫn còn yêu em, vẫn muốn bù đắp những điều mình từng bỏ lỡ. Nhưng cuối cùng, em vẫn chọn một người khác. Anh buồn chứ, nhưng anh không trách em.
-
-Anh chỉ mong em sẽ thật hạnh phúc. Em biết không, một trong những điều khiến anh vui nhất vẫn luôn là được nhìn thấy em hạnh phúc. Vì vậy, em đừng nghĩ bản thân mình tồi tệ hay có lỗi với bất kỳ ai cả. Người đáng trách ở đây là anh, người đã từng có được tình yêu của em nhưng lại không biết cách trân trọng, người đã phụ lòng một cô gái từng dành cho mình rất nhiều yêu thương.
-
-Anh mong em sẽ luôn được yêu thương, được trân trọng và không phải chịu thêm bất kỳ tổn thương nào nữa.`
-      },
-      {
-        roman: "V — THE STAR",
-        symbol: "♌",
-        title: "Nơi Vẫn Đợi Em Bình Yên",
-        date: "// Lá bài 05 — Chờ đợi",
-        content: `Nhưng em à, nếu một ngày nào đó, ngoài kia có quá nhiều phong ba bão tố, nếu em mệt mỏi với những điều không như ý muốn, thì hãy nhớ rằng vẫn có một người luôn mong em được bình yên. Và nếu em muốn quay về, anh vẫn ở đây.
-
-Vòng tay này vẫn luôn chào đón em. Anh muốn được ôm em thật chặt, muốn bù đắp những điều còn dang dở và lần này, anh sẽ học cách yêu thương, trân trọng em bằng hành động chứ không chỉ bằng lời nói.
-
-Anh không mong em phải quay về chỉ vì anh vẫn đang đợi. Anh chỉ mong nếu một ngày em muốn quay về, thì nơi này vẫn là một nơi khiến em cảm thấy được yêu thương.`
-      },
-      {
-        roman: "VI — THE SUN",
-        symbol: "☀",
-        title: "Chúc Em Hạnh Phúc",
-        date: "// Lá bài 06 — Lời sau cuối",
-        content: `Chúc em hạnh phúc, cô gái mà anh đã từng yêu, đang yêu và có lẽ sẽ luôn dành một vị trí đặc biệt trong tim.`
-      }
-    ];
-
-    const grid = document.getElementById("cardGrid");
-    const backdrop = document.getElementById("modalBackdrop");
-    const closeBtn = document.getElementById("closeModal");
-
-    document.getElementById("cardCount").textContent = `${CARDS.length} lá bài`;
-
-    CARDS.forEach((card) => {
-      const el = document.createElement("article");
-      el.className = "tarot-card";
-      el.innerHTML = `
-        <div class="card-inner-frame">
-          <div class="card-roman">${card.roman}</div>
-          <div class="card-symbol">${card.symbol}</div>
-          <div class="card-title">${card.title}</div>
-          <div class="card-hint">Bấm để mở lời tự sự</div>
-        </div>
-      `;
-      el.addEventListener("click", () => openCard(card));
-      grid.appendChild(el);
-    });
-
-    function openCard(card) {
-      document.getElementById("modalRoman").textContent = card.roman;
-      document.getElementById("modalTitle").textContent = card.title;
-      document.getElementById("modalDate").textContent = card.date;
-      document.getElementById("modalContent").textContent = card.content;
-      backdrop.classList.add("active");
-    }
-
-    function closeCard() {
-      backdrop.classList.remove("active");
-    }
-
-    closeBtn.addEventListener("click", closeCard);
-    backdrop.addEventListener("click", (e) => {
-      if (e.target === backdrop) closeCard();
-    });
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") closeCard();
-    });
-  </script>
-</body>
-</html>
+Có lẽ phải đến khi thật sự mất em, anh mới hiểu được bản thân yêu em nhiều đến nhường nào. Anh bắt đầu nhìn lại chính mình, nhìn lại những điều đã làm em tổn
