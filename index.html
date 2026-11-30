@@ -3,17 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Những Mảnh Ghép Của Em ♡</title>
+  <title>Góc Nhỏ Gửi Em ♡</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Playfair+Display:wght@700&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-pink-light: #fff0f5;
       --bg-pink-grad: linear-gradient(135deg, #ffe4ee 0%, #fff7fa 50%, #ffd6e7 100%);
       --pink-primary: #ff5c93;
       --pink-dark: #d93870;
-      --pink-soft: #ffb3cd;
-      --card-white: rgba(255, 255, 255, 0.92);
+      --card-white: rgba(255, 255, 255, 0.94);
       --text-dark: #4a2535;
       --text-muted: #8f5c72;
       --shadow-pink: 0 12px 30px rgba(255, 92, 147, 0.18);
@@ -30,7 +28,7 @@
       position: relative;
     }
 
-    /* Nền Hello Kitty & Nơ hồng bay tràn màn hình */
+    /* Nền Hello Kitty bay tràn màn hình */
     .kitty-bg-layer {
       position: fixed;
       inset: 0;
@@ -41,24 +39,16 @@
 
     .floating-kitty {
       position: absolute;
-      opacity: 0.28;
+      opacity: 0.32;
       animation: floatKitty linear infinite;
-      user-select: none;
     }
 
     @keyframes floatKitty {
-      0% {
-        transform: translateY(105vh) rotate(-8deg) scale(0.9);
-      }
-      50% {
-        transform: translateY(50vh) rotate(8deg) scale(1.05);
-      }
-      100% {
-        transform: translateY(-15vh) rotate(-8deg) scale(0.9);
-      }
+      0% { transform: translateY(105vh) rotate(-8deg) scale(0.9); }
+      50% { transform: translateY(50vh) rotate(8deg) scale(1.05); }
+      100% { transform: translateY(-15vh) rotate(-8deg) scale(0.9); }
     }
 
-    /* Khu vực nội dung chính */
     main {
       position: relative;
       z-index: 2;
@@ -70,11 +60,10 @@
       align-items: center;
     }
 
-    /* Header dễ thương với icon Hello Kitty SVG */
     .hero-header {
       text-align: center;
       margin-bottom: 42px;
-      background: rgba(255, 255, 255, 0.75);
+      background: rgba(255, 255, 255, 0.85);
       backdrop-filter: blur(10px);
       padding: 26px 36px;
       border-radius: 30px;
@@ -85,8 +74,8 @@
     }
 
     .kitty-avatar {
-      width: 82px;
-      height: 68px;
+      width: 86px;
+      height: 72px;
       margin: 0 auto 10px;
       animation: bounceGentle 2.8s infinite ease-in-out;
     }
@@ -101,7 +90,6 @@
       font-weight: 700;
       font-size: clamp(24px, 4.5vw, 34px);
       color: var(--pink-dark);
-      letter-spacing: 0.5px;
     }
 
     .hero-header p {
@@ -124,7 +112,7 @@
       font-weight: 600;
     }
 
-    /* Lưới 6 lá bài Tarot Hello Kitty */
+    /* Lưới 6 lá bài */
     .tarot-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
@@ -140,10 +128,9 @@
       cursor: pointer;
       border: 2.5px solid #ffb8d0;
       box-shadow: var(--shadow-pink);
-      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: all 0.35s ease;
       display: flex;
       flex-direction: column;
-      position: relative;
     }
 
     .tarot-card:hover {
@@ -173,7 +160,6 @@
       font-size: 13px;
       padding: 5px 16px;
       border-radius: 99px;
-      letter-spacing: 0.5px;
       box-shadow: 0 4px 10px rgba(255, 92, 147, 0.3);
     }
 
@@ -222,12 +208,6 @@
 
     .modal-backdrop.active {
       display: flex;
-      animation: popIn 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    @keyframes popIn {
-      from { opacity: 0; transform: scale(0.92); }
-      to { opacity: 1; transform: scale(1); }
     }
 
     .modal-box {
@@ -257,9 +237,6 @@
       font-weight: 700;
       font-size: 14px;
       color: var(--pink-dark);
-      display: flex;
-      align-items: center;
-      gap: 8px;
     }
 
     .close-btn {
@@ -272,17 +249,10 @@
       font-family: 'Quicksand', sans-serif;
       font-weight: 700;
       font-size: 13px;
-      transition: 0.2s;
-    }
-
-    .close-btn:hover {
-      background: var(--pink-primary);
-      color: #fff;
-      border-color: var(--pink-primary);
     }
 
     .modal-body {
-      padding: 28px 28px 34px;
+      padding: 26px 26px 32px;
       overflow-y: auto;
       background-image: radial-gradient(#ffd6e5 1px, transparent 1px);
       background-size: 20px 20px;
@@ -320,16 +290,14 @@
       color: var(--pink-dark);
       font-size: 26px;
       margin-bottom: 16px;
-      line-height: 1.3;
     }
 
     .modal-text {
-      font-family: 'Be Vietnam Pro', sans-serif;
       font-size: 16.5px;
       line-height: 1.85;
       color: #3d1e2b;
       white-space: pre-line;
-      background: rgba(255, 255, 255, 0.88);
+      background: rgba(255, 255, 255, 0.9);
       padding: 18px;
       border-radius: 18px;
     }
@@ -337,98 +305,23 @@
 </head>
 <body>
 
-  <!-- Nền Hello Kitty bay tràn màn hình -->
   <div class="kitty-bg-layer" id="kittyBg"></div>
 
   <main>
     <header class="hero-header">
-      <div class="kitty-avatar" id="headerKitty"></div>
-      <h1>Góc Nhỏ Gửi Em ♡</h1>
-      <p>Chạm vào từng lá bài bên dưới để nghe Hello Kitty chào và đọc những lời anh viết nhé.</p>
-      <div class="sound-badge">🔊 Bật loa để nghe lời chào từ Hello Kitty</div>
-    </header>
-
-    <section class="tarot-grid" id="cardGrid"></section>
-  </main>
-
-  <!-- Khung hiển thị nội dung khi bấm vào lá bài -->
-  <div class="modal-backdrop" id="modalBackdrop">
-    <div class="modal-box">
-      <div class="modal-header">
-        <span class="modal-badge" id="modalBadge">🎀 Lá bài số 1</span>
-        <button class="close-btn" id="closeModal">Đóng ✕</button>
-      </div>
-      <div class="modal-body">
-        <div class="kitty-speech-bubble">
-          <span id="speechText">🎀 Hello Kitty: "Xin chào, bạn đã mở lá bài 1"</span>
-          <button class="replay-voice-btn" id="replayVoiceBtn">🔊 Nghe lại</button>
-        </div>
-        <h2 id="modalTitle">Tiêu đề</h2>
-        <div class="modal-text" id="modalContent">Nội dung...</div>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    // SVG vẽ khuôn mặt Hello Kitty dễ thương sắc nét
-    const KITTY_SVG = `
-      <svg viewBox="0 0 120 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <!-- Tai trái & phải -->
-        <path d="M26 36 L18 12 L44 22 Z" fill="#FFFFFF" stroke="#3B232D" stroke-width="3.5" stroke-linejoin="round"/>
-        <path d="M94 36 L102 12 L76 22 Z" fill="#FFFFFF" stroke="#3B232D" stroke-width="3.5" stroke-linejoin="round"/>
-        <!-- Khuôn mặt bầu bĩnh -->
-        <ellipse cx="60" cy="56" rx="44" ry="34" fill="#FFFFFF" stroke="#3B232D" stroke-width="3.5"/>
-        <!-- Mắt đen -->
-        <ellipse cx="41" cy="58" rx="3.8" ry="5.2" fill="#3B232D"/>
-        <ellipse cx="79" cy="58" rx="3.8" ry="5.2" fill="#3B232D"/>
-        <!-- Mũi vàng -->
-        <ellipse cx="60" cy="65" rx="4.8" ry="3.2" fill="#FFD13B" stroke="#3B232D" stroke-width="2.2"/>
-        <!-- Râu mèo bên trái -->
-        <line x1="10" y1="52" x2="25" y2="55" stroke="#3B232D" stroke-width="3" stroke-linecap="round"/>
-        <line x1="8" y1="63" x2="24" y2="63" stroke="#3B232D" stroke-width="3" stroke-linecap="round"/>
-        <line x1="12" y1="74" x2="26" y2="70" stroke="#3B232D" stroke-width="3" stroke-linecap="round"/>
-        <!-- Râu mèo bên phải -->
-        <line x1="110" y1="52" x2="95" y2="55" stroke="#3B232D" stroke-width="3" stroke-linecap="round"/>
-        <line x1="112" y1="63" x2="96" y2="63" stroke="#3B232D" stroke-width="3" stroke-linecap="round"/>
-        <line x1="108" y1="74" x2="94" y2="70" stroke="#3B232D" stroke-width="3" stroke-linecap="round"/>
-        <!-- Nơ hồng đặc trưng bên tai phải -->
-        <path d="M77 24 C70 15, 62 24, 72 32 C64 38, 74 44, 80 35 Z" fill="#FF4D88" stroke="#3B232D" stroke-width="2.5"/>
-        <path d="M86 22 C94 14, 102 22, 92 31 C100 37, 91 44, 84 35 Z" fill="#FF4D88" stroke="#3B232D" stroke-width="2.5"/>
-        <circle cx="81" cy="29" r="5" fill="#FF4D88" stroke="#3B232D" stroke-width="2.5"/>
-      </svg>
-    `;
-
-    document.getElementById("headerKitty").innerHTML = KITTY_SVG;
-
-    // Tạo 22 icon Hello Kitty bay lơ lửng tràn màn hình
-    const bgLayer = document.getElementById("kittyBg");
-    for (let i = 0; i < 22; i++) {
-      const item = document.createElement("div");
-      item.className = "floating-kitty";
-      const size = 42 + Math.random() * 48;
-      item.style.width = `${size}px`; item.style.left = `${Math.random() * 96}%`;
-      item.style.animationDuration = `${12 + Math.random() * 14}s`; item.style.animationDelay = `${-Math.random() * 20}s`;
-      item.innerHTML = KITTY_SVG;
-      bgLayer.appendChild(item);
-    }
-
-    // Dữ liệu 6 lá bài tự sự của bạn
-    const CARDS = [
-      {
-        num: 1,
-        title: "Cái Cớ Ngày Hôm Đó",
-        content: `Em à...
-
-Em có còn nhớ lần đầu tiên chúng ta nói chuyện với nhau không? Anh vẫn nhớ như in ngày hôm đó. Anh đã phải giả vờ bắt chuyện với một người bạn khác, chỉ để tìm một cái cớ được nói chuyện với em. Có lẽ lúc ấy anh cũng chẳng nghĩ rằng, một cuộc trò chuyện nhỏ như vậy lại có thể bắt đầu một câu chuyện dài đến thế.`
-      },
-      {
-        num: 2,
-        title: "Con Đường Ngỏ Lời",
-        content: `Rồi chúng ta tìm hiểu nhau, dành thời gian cho nhau và cuối cùng, vào ngày hôm ấy, trên con đường anh đi qua nhà mẹ em, anh đã ngỏ lời yêu em. Anh vẫn nhớ cảm giác hạnh phúc lúc đó, bởi anh biết rằng từ giờ mình đã có một người để thương, để nhớ và để cùng chia sẻ những điều trong cuộc sống.`
-      },
-      {
-        num: 3,
-        title: "Sự Thức Tỉnh Muộn Màng",
-        content: `Nhưng em à, đã có một khoảng thời gian anh thật sự rất tệ. Anh đã đánh mất em, nhưng may mắn thay, em vẫn chọn ở lại và chờ đợi anh. Anh đã từng hạnh phúc biết bao khi biết rằng mình vẫn còn cơ hội. Thế nhưng, anh lại một lần nữa khiến em thất vọng. Anh đã không đủ tốt, không chịu thay đổi sớm hơn để rồi đến khi nhận ra mọi thứ quan trọng đến nhường nào thì anh lại đánh mất em thêm một lần nữa.
-
-Có lẽ phải đến khi thật sự mất em, anh mới hiểu được bản thân yêu em nhiều đến nhường nào. Anh bắt đầu nhìn lại chính mình, nhìn lại những điều đã làm em tổn
+      <div class="kitty-avatar">
+        <svg viewBox="0 0 120 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M26 36 L18 12 L44 22 Z" fill="#FFFFFF" stroke="#3B232D" stroke-width="3.5" stroke-linejoin="round"/>
+          <path d="M94 36 L102 12 L76 22 Z" fill="#FFFFFF" stroke="#3B232D" stroke-width="3.5" stroke-linejoin="round"/>
+          <ellipse cx="60" cy="56" rx="44" ry="34" fill="#FFFFFF" stroke="#3B232D" stroke-width="3.5"/>
+          <ellipse cx="41" cy="58" rx="3.8" ry="5.2" fill="#3B232D"/>
+          <ellipse cx="79" cy="58" rx="3.8" ry="5.2" fill="#3B232D"/>
+          <ellipse cx="60" cy="65" rx="4.8" ry="3.2" fill="#FFD13B" stroke="#3B232D" stroke-width="2.2"/>
+          <line x1="10" y1="52" x2="25" y2="55" stroke="#3B232D" stroke-width="3" stroke-linecap="round"/>
+          <line x1="8" y1="63" x2="24" y2="63" stroke="#3B232D" stroke-width="3" stroke-linecap="round"/>
+          <line x1="12" y1="74" x2="26" y2="70" stroke="#3B232D" stroke-width="3" stroke-linecap="round"/>
+          <line x1="110" y1="52" x2="95" y2="55" stroke="#3B232D" stroke-width="3" stroke-linecap="round"/>
+          <line x1="112" y1="63" x2="96" y2="63" stroke="#3B232D" stroke-width="3" stroke-linecap="round"/>
+          <line x1="108" y1="74" x2="94" y2="70" stroke="#3B232D" stroke-width="3" stroke-linecap="round"/>
+          <path d="M77 24 C70 15, 62 24, 72 32 C64 38, 74 44, 80 35 Z" fill="#FF4D88" stroke="#3B232D" stroke-width="2.5"/>
+          <path d="M86 22 C94 14, 102 22, 92 31 C100 37, 91 44, 84 35 Z" fill="#FF4D88"
